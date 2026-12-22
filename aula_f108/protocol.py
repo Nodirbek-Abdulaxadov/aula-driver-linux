@@ -486,8 +486,9 @@ class Dongle:
 
     def set_clock(self, now: _dt.datetime | None = None, image: int = 0) -> None:
         d = clock_data(now, image)
-        # p[3]=img+1 p[4]=5A p[5..10]=Y M D h m s p[12]=dow p[17..18]=AA 55
-        self._xfer(0x0C, 0x10, 0, d[1:11] + b"\x00" * 4 + SIG)
+        # Same 16 bytes as the wired data block (verified on hardware):
+        # p[3]=00 p[4]=img+1 p[5]=5A p[6..11]=Y M D h m s p[13]=dow p[17..18]=AA 55
+        self._xfer(0x0C, 0x10, 0, d[0:14] + SIG)
 
     def battery(self) -> int | None:
         r = self._xfer(0x20, 0x01, 0)

@@ -328,7 +328,7 @@ So a Linux tool can "reset" the wired keyboard by uploading an all-zero key map 
 | 0x05 | 0x10 | 0 | p[3]=0x80, p[12]=brightness, p[17..18]=AA 55 | user-light mode | `FUN_0044bd80` |
 | 0x07 | 0x10 | 0 | 16 bytes = wired 04 17 DATA[0..15] | 04 17 | `FUN_004144a0` |
 | 0x09 | 0x1C (last: remainder) | chunk# | macro buffer (§2.5) in 28-byte chunks, count = L/28 + 1 + (L%28≠0) | 04 15 | `FUN_0042dbb0` |
-| 0x0C | 0x10 | 0 | clock: p[3]=img#+1, p[4]=0x5A, p[5]=year%2000, p[6]=mon, p[7]=day, p[8]=h, p[9]=m, p[10]=s, p[12]=dow, p[17..18]=AA 55 | 04 28 | `FUN_00423c40` |
+| 0x0C | 0x10 | 0 | clock = wired 04 28 DATA[0..15]: p[3]=0x00, p[4]=img#+1, p[5]=0x5A, p[6]=year%2000, p[7]=mon, p[8]=day, p[9]=h, p[10]=m, p[11]=s, p[13]=dow, p[17..18]=AA 55 **[verified on hardware; an earlier one-byte-shifted reading was wrong]** | 04 28 | `FUN_00423c40` |
 | 0x0F | 0 | 0 | – | factory reset (task 14) | `FUN_00434ee0` |
 | 0x10 / 0x12 | 0x1C (chunk 20: 0x10) | chunk 0..20 | key map 0x240 bytes (main / Fn) in 21 chunks | 04 11 / 04 27 | `FUN_00418e80` |
 | 0x14 | 0x1C (last: 0x10 RGB / 0x18 mono) | chunk 0..20 (0..6 mono) | user-light buffer 0x240 (0xC0) | 04 23 | `FUN_0044bd80`, `FUN_00434980` |
